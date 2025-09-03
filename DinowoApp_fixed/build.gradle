@@ -1,0 +1,59 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath "com.android.tools.build:gradle:7.4.2"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.8.22"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.dinowo.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.dinowo.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+        }
+    }
+}
+
+// 🔥 Guardar los APK en D:\negri\apk\
+android.applicationVariants.all { variant ->
+    variant.outputs.all { output ->
+        def apkDir = new File("D:/negri/apk/")
+        if (!apkDir.exists()) {
+            apkDir.mkdirs()
+        }
+        output.outputFileName = "${variant.name}.apk"
+        output.outputFile = new File(apkDir, output.outputFileName)
+    }
+}
+
+dependencies {
+    implementation "androidx.core:core-ktx:1.12.0"
+    implementation "androidx.appcompat:appcompat:1.6.1"
+    implementation "com.google.android.material:material:1.11.0"
+}
